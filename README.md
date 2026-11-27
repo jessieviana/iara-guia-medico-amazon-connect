@@ -20,7 +20,7 @@ A Iara é um projeto do Grupo 6 da Escola da Nuvem, feito em equipe de oito pess
 | Lucivaldo Junior | Cloud, dados e portal web | Desenvolveu o site Med+Saúde conforme os requisitos do documento oficial do Case 1, conectando a simulação do chat online e reunindo a documentação do grupo. Na Frente C, provisionou o S3 (`dados-guia-medico`), estruturou a base de conhecimento única para o Q in Connect e cuidou da governança de dados compatível com a LGPD. | [LinkedIn](https://www.linkedin.com/in/lucivaldojr/) |
 | Camila Landy Fernandes de Oliveira | Análise de dados, métricas e QA | Configurou inicialmente o Customer Profiles com os perfis de demonstração, que permitem à Iara identificar o beneficiário pelo telefone. Responsável pelos testes integrados de chat, voz e transbordo para o atendente e pelo dashboard de TMA e volume. | [LinkedIn](https://www.linkedin.com/in/camila-landy-fernandes-de-oliveira/) |
 
-### O que eu fiz (Jéssica)
+### O que fizemos em detalhes
 
 - O bot Lex de triagem, as intenções e os sinônimos de especialidade (as intenções de busca e agendamento são da Ana Paula).
 - Ajustes na base do Guia Médico no S3 e na base de conhecimento do Q in Connect (a estrutura foi do Lucivaldo e os dados dos médicos, do Felipe).
