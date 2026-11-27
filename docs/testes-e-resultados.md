@@ -37,6 +37,9 @@ Executados no ambiente de teste, atendendo como `agenten1`.
 Confiança do Lex nos testes: **0,91 a 1,0**.
 
 ## 3. Teste em escala (16 e 17/11/2026)
+<img width="1700" height="1117" alt="image" src="https://github.com/user-attachments/assets/28ec1e5b-d440-4102-8a31-9ebc279b1e0a" />
+
+<img width="1700" height="948" alt="image" src="https://github.com/user-attachments/assets/35d6e010-3551-4084-8a1d-4cba73aaed63" />
 
 | Indicador | Resultado |
 |---|---|
