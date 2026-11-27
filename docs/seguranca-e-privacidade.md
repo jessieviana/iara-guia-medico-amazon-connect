@@ -20,7 +20,7 @@ A Iara conversa sobre saúde e grava agendamentos em nome de quem fala com ela. 
 
 **Nada sensível no GitHub.** O `scripts/sanitizar_export.py` troca conta AWS, IDs, e-mails e telefones por marcadores, e o CI (`.github/workflows/ci.yml`) reprova o commit se achar algo parecido. Os perfis de teste são fictícios.
 
-## O que ficou em aberto
+## Melhorias
 
 - **Identificação só pelo telefone.** Quem souber o número de um titular ouviria "Achei aqui, *nome*" e poderia agendar em nome dele. O próximo passo é um segundo fator (OTP por SMS ou WhatsApp) e não dizer o nome antes da verificação.
 - **Redação de dados pessoais desligada no Contact Lens.** O sentimento do chat está ativo, mas a conversa fica legível para quem tem acesso. Falta ativar a redação, mascarar slots sensíveis e definir retenção.
