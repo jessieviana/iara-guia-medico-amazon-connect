@@ -1,0 +1,55 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "6564ed84-b00c-4596-a006-88e54ff99bf1",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "0a7a9cdf-5ec7-4c4f-810e-ec4f5baeb194": {
+        "position": {
+          "x": 560,
+          "y": 0
+        }
+      },
+      "6564ed84-b00c-4596-a006-88e54ff99bf1": {
+        "position": {
+          "x": 279.2,
+          "y": 48
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "sussurro Iara",
+    "description": "",
+    "type": "agentWhisper",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "0a7a9cdf-5ec7-4c4f-810e-ec4f5baeb194",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Cliente $.Attributes.nome $.Attributes.sobrenome. Protocolo $.Attributes.protocolo. Motivo: $.Attributes.motivo. Resumo: $.Attributes.resumoIara."
+      },
+      "Identifier": "6564ed84-b00c-4596-a006-88e54ff99bf1",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "0a7a9cdf-5ec7-4c4f-810e-ec4f5baeb194",
+        "Errors": [
+          {
+            "NextAction": "0a7a9cdf-5ec7-4c4f-810e-ec4f5baeb194",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

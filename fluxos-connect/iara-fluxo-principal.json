@@ -1,0 +1,2964 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "log",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": -260,
+      "y": 0
+    },
+    "ActionMetadata": {
+      "voz": {
+        "position": {
+          "x": 560,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "children": [
+          "voz-KkikWFfDsU"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "pt-BR"
+          },
+          "TextToSpeechEngine": {
+            "voiceProvider": "connect:agentic"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "voz-KkikWFfDsU"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "voz-KkikWFfDsU": {
+        "position": {
+          "x": 560,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Iara": {
+        "position": {
+          "x": 3640,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "children": [
+          "Iara-suw9lu6Lcl",
+          "Iara-67Y6PDlzNx"
+        ],
+        "parameters": {
+          "WisdomAssistantArn": {
+            "useAIAgentDropdown": false,
+            "aiAgentVersionArn": "$.Attributes.agenteArn"
+          }
+        },
+        "fragments": {
+          "SetContactData": "Iara-suw9lu6Lcl"
+        },
+        "useAIAgentDropdown": false,
+        "aiAgentVersionArn": "$.Attributes.agenteArn"
+      },
+      "Iara-suw9lu6Lcl": {
+        "position": {
+          "x": 3640,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Iara-67Y6PDlzNx": {
+        "position": {
+          "x": 3640,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-iara-g6"
+            }
+          },
+          "LexSessionAttributes": {
+            "x-amz-lex:q-in-connect:ai-agent-arn": {
+              "useDynamic": true
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "x-amz-lex:q-in-connect:ai-agent-arn": true
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-iara-g6",
+        "lexV2BotAliasName": "prod",
+        "conditionMetadata": []
+      },
+      "Iara de novo": {
+        "position": {
+          "x": 3640,
+          "y": 1040
+        },
+        "isFriendlyName": true,
+        "children": [
+          "Iara de novo-KcCOa77xQH",
+          "Iara de novo-WHSAfstCD4"
+        ],
+        "parameters": {
+          "WisdomAssistantArn": {
+            "displayName": "arn:aws:wisdom:us-west-2:123456789012:assistant/<ASSISTANT_ID>",
+            "useAIAgentDropdown": false,
+            "aiAgentVersionArn": "$.Attributes.agenteArn"
+          }
+        },
+        "fragments": {
+          "SetContactData": "Iara de novo-KcCOa77xQH"
+        },
+        "useAIAgentDropdown": false,
+        "aiAgentVersionArn": "$.Attributes.agenteArn"
+      },
+      "Iara de novo-KcCOa77xQH": {
+        "position": {
+          "x": 3640,
+          "y": 1040
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Iara de novo-WHSAfstCD4": {
+        "position": {
+          "x": 3640,
+          "y": 1040
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Text": {
+            "useDynamic": true
+          },
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-iara-g6"
+            }
+          },
+          "LexSessionAttributes": {
+            "x-amz-lex:q-in-connect:ai-agent-arn": {
+              "useDynamic": true
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "x-amz-lex:q-in-connect:ai-agent-arn": true
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-iara-g6",
+        "lexV2BotAliasName": "prod",
+        "useDynamic": true,
+        "conditionMetadata": []
+      },
+      "achei voz": {
+        "position": {
+          "x": 2800,
+          "y": -520
+        },
+        "isFriendlyName": true
+      },
+      "vincula cadastro": {
+        "position": {
+          "x": 2520,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "guarda nome": {
+        "position": {
+          "x": 2800,
+          "y": -260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "nome": {
+              "useDynamic": true
+            },
+            "sobrenome": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "nome",
+          "sobrenome"
+        ]
+      },
+      "repete protocolo": {
+        "position": {
+          "x": 1960,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "log": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "isFriendlyName": true
+      },
+      "grava chat": {
+        "position": {
+          "x": 280,
+          "y": 0
+        },
+        "isFriendlyName": true
+      },
+      "Iara voz": {
+        "position": {
+          "x": 1680,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "protocoloDito": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "protocoloDito"
+        ]
+      },
+      "canal da triagem": {
+        "position": {
+          "x": 2520,
+          "y": -520
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "21a78e38-ed32-4623-9eca-f2aa9b1ad320",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          }
+        ]
+      },
+      "repete protocolo 2": {
+        "position": {
+          "x": 3080,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "avisa transferência": {
+        "position": {
+          "x": 4200,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "fila cheia": {
+        "position": {
+          "x": 5320,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "triagem": {
+        "position": {
+          "x": 3080,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-G6"
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          },
+          "LexSessionAttributes": {
+            "x-amz-lex:audio:end-timeout-ms:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:end-confidence-threshold:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:max-length-ms:*:*": {
+              "useDynamic": false
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": false,
+          "x-amz-lex:audio:end-timeout-ms:*:*": false,
+          "x-amz-lex:audio:max-length-ms:*:*": false
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-G6",
+        "lexV2BotAliasName": "prod",
+        "conditionMetadata": [
+          {
+            "id": "49147c90-94f9-47c5-8452-b48e090a7829",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SinaisDeUrgencia"
+          },
+          {
+            "id": "de976b01-ab7d-4380-b7e8-f4073dd5d290",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FalarComAtendente"
+          },
+          {
+            "id": "d1b0f8ee-a60b-4dd0-9a75-72405a454b01",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConsultarEspecialidade"
+          },
+          {
+            "id": "a42dd380-8778-46ab-87d4-a08b4cca6c87",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "BuscarPorLocalidade"
+          },
+          {
+            "id": "e0a01243-c0d4-420d-84e7-795671bf62df",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "AgendarConsulta"
+          },
+          {
+            "id": "03107f32-9712-4010-97bd-4c87085e032b",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FallbackIntent"
+          },
+          {
+            "id": "6e9181af-2d9a-4406-87da-8bf624d01748",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "OutroAssunto"
+          },
+          {
+            "id": "08c03d9c-3cf3-4226-95ef-e6927ac863b9",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "RepetirProtocolo"
+          }
+        ]
+      },
+      "fila N1": {
+        "position": {
+          "x": 840,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "AgenteN1"
+          }
+        },
+        "queue": {
+          "text": "AgenteN1"
+        }
+      },
+      "protocolo ok": {
+        "position": {
+          "x": 1120,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "protocolo": {
+              "useDynamic": true
+            },
+            "protocoloFalado": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "protocolo",
+          "protocoloFalado"
+        ]
+      },
+      "e550e9ef-d839-4e05-ace5-7cda093a2f0d": {
+        "position": {
+          "x": 840,
+          "y": 260
+        },
+        "parameters": {
+          "EventHooks": {
+            "CustomerQueue": {
+              "displayName": "fila da Iara"
+            }
+          }
+        },
+        "contactFlow": {
+          "text": "fila da Iara",
+          "id": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_FILA_DA_IARA>:1"
+        },
+        "customerOrAgent": true
+      },
+      "boas-vindas": {
+        "position": {
+          "x": 1680,
+          "y": -260
+        },
+        "isFriendlyName": true
+      },
+      "Iara chat": {
+        "position": {
+          "x": 1680,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "protocoloDito": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "protocoloDito"
+        ]
+      },
+      "pede telefone": {
+        "position": {
+          "x": 1960,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-G6"
+            }
+          },
+          "LexSessionAttributes": {
+            "x-amz-lex:audio:end-confidence-threshold:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:end-timeout-ms:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:max-length-ms:*:*": {
+              "useDynamic": false
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": false,
+          "x-amz-lex:audio:end-timeout-ms:*:*": false,
+          "x-amz-lex:audio:max-length-ms:*:*": false
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-G6",
+        "lexV2BotAliasName": "prod",
+        "conditionMetadata": [
+          {
+            "id": "5ca9d436-4a7a-4d71-bb54-ec44010c3b02",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "InformarTelefone"
+          },
+          {
+            "id": "36dfb590-ef30-48c6-a991-20cc272aadb4",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SinaisDeUrgencia"
+          },
+          {
+            "id": "e1fd0085-68f7-4ee6-b110-575872e5ffe9",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FalarComAtendente"
+          },
+          {
+            "id": "e0d73ae2-bfca-47c6-a00b-4d7223850ef0",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConsultarEspecialidade"
+          },
+          {
+            "id": "f11296c7-f059-467a-8081-86b07ade90f9",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "BuscarPorLocalidade"
+          },
+          {
+            "id": "2769dd87-4ee0-4bfa-9172-0e2ca6a20b05",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "AgendarConsulta"
+          },
+          {
+            "id": "af53fce7-16cf-435e-8336-a15a28cd1ffc",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FallbackIntent"
+          },
+          {
+            "id": "81724c69-0c48-49c5-af7c-90aadbeb0fed",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "OutroAssunto"
+          },
+          {
+            "id": "4ef0aff9-7897-4f20-90e5-0dcbef2cc697",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "RepetirProtocolo"
+          }
+        ]
+      },
+      "procura cadastro": {
+        "position": {
+          "x": 2240,
+          "y": -260
+        },
+        "isFriendlyName": true,
+        "parameters": {},
+        "useDynamic": {},
+        "customerProfilesAction": "GetCustomerProfile"
+      },
+      "fim": {
+        "position": {
+          "x": 5040,
+          "y": 0
+        },
+        "isFriendlyName": true
+      },
+      "gera protocolo": {
+        "position": {
+          "x": 1120,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "protocoloAtendimento"
+          }
+        },
+        "dynamicMetadata": {
+          "canal": false
+        }
+      },
+      "voz ou chat?": {
+        "position": {
+          "x": 1400,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "dc9eaaa5-0ff9-4113-9459-32dadf8ca3a5",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          }
+        ]
+      },
+      "sem protocolo": {
+        "position": {
+          "x": 1120,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "protocolo": {
+              "useDynamic": true
+            },
+            "protocoloFalado": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "protocolo",
+          "protocoloFalado"
+        ]
+      },
+      "já tentou?": {
+        "position": {
+          "x": 2240,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LoopCount": {
+            "useDynamic": false
+          }
+        }
+      },
+      "pede de novo": {
+        "position": {
+          "x": 2800,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-G6"
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          },
+          "LexSessionAttributes": {
+            "x-amz-lex:audio:end-timeout-ms:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:end-confidence-threshold:*:*": {
+              "useDynamic": false
+            },
+            "x-amz-lex:audio:max-length-ms:*:*": {
+              "useDynamic": false
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": false,
+          "x-amz-lex:audio:end-timeout-ms:*:*": false,
+          "x-amz-lex:audio:max-length-ms:*:*": false
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-G6",
+        "lexV2BotAliasName": "prod",
+        "conditionMetadata": [
+          {
+            "id": "cde10b96-439a-487e-a59f-73aaeef4c105",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "InformarTelefone"
+          },
+          {
+            "id": "da232b94-0f18-4bc8-93c2-235bd9d6d551",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SinaisDeUrgencia"
+          },
+          {
+            "id": "b001ca98-6520-461d-a51c-191d4c273bc5",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FalarComAtendente"
+          },
+          {
+            "id": "5116b316-102b-4938-829f-4bfc1aba98f6",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConsultarEspecialidade"
+          },
+          {
+            "id": "2b8ac96e-fdca-468a-bd67-c6f2ed5b558b",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "BuscarPorLocalidade"
+          },
+          {
+            "id": "f0407c06-3efc-4d5f-9deb-5e6448edcc99",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "AgendarConsulta"
+          },
+          {
+            "id": "bad45bbb-c8ad-4b91-be00-8fbebb5346c6",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FallbackIntent"
+          },
+          {
+            "id": "8033c843-c0be-4374-9c0a-e26d5666f3ce",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "OutroAssunto"
+          }
+        ]
+      },
+      "transfere": {
+        "position": {
+          "x": 5040,
+          "y": -520
+        },
+        "isFriendlyName": true
+      },
+      "sem cadastro": {
+        "position": {
+          "x": 3080,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "avisa sem cadastro": {
+        "position": {
+          "x": 3360,
+          "y": 520
+        },
+        "isFriendlyName": true
+      },
+      "Iara passou": {
+        "position": {
+          "x": 3920,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "motivo": {
+              "useDynamic": true
+            },
+            "motivoIara": {
+              "useDynamic": true
+            },
+            "resumoIara": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "motivo",
+          "motivoIara",
+          "resumoIara"
+        ]
+      },
+      "tchau": {
+        "position": {
+          "x": 4760,
+          "y": 260
+        },
+        "isFriendlyName": true
+      },
+      "outro assunto": {
+        "position": {
+          "x": 3360,
+          "y": -260
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "quer atendente": {
+        "position": {
+          "x": 3360,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "volta pra Iara": {
+        "position": {
+          "x": 4760,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "agendamento": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "agendamento"
+        ]
+      },
+      "prepara Iara": {
+        "position": {
+          "x": 3360,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "especialidade": {
+              "useDynamic": true
+            },
+            "cidade": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "especialidade",
+          "cidade"
+        ]
+      },
+      "marcou": {
+        "position": {
+          "x": 4480,
+          "y": 520
+        },
+        "isFriendlyName": true
+      },
+      "agenda": {
+        "position": {
+          "x": 3920,
+          "y": 780
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "agendamentoGuiaMedico"
+          }
+        },
+        "dynamicMetadata": {
+          "acao": false,
+          "medico": false,
+          "especialidade": false,
+          "cidade": false,
+          "data": false,
+          "horario": false,
+          "nome": false
+        }
+      },
+      "deu certo?": {
+        "position": {
+          "x": 4200,
+          "y": 780
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "4de77a42-<telefone>-16bfb1f06e2a",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "agendado"
+          }
+        ]
+      },
+      "canal da Iara": {
+        "position": {
+          "x": 3360,
+          "y": 780
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "431edbf3-863a-467d-80d1-9261d251b5fb",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          }
+        ]
+      },
+      "Iara direto voz": {
+        "position": {
+          "x": 3080,
+          "y": -520
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "sem resposta": {
+        "position": {
+          "x": 4760,
+          "y": 0
+        },
+        "isFriendlyName": true
+      },
+      "quer sms": {
+        "position": {
+          "x": 5600,
+          "y": 260
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "quer email": {
+        "position": {
+          "x": 5600,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "deu erro": {
+        "position": {
+          "x": 3920,
+          "y": -260
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "o que a Iara fez?": {
+        "position": {
+          "x": 3640,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "aa979e3c-9ab0-4aae-b10c-1ac75c8c712f",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "Complete"
+          },
+          {
+            "id": "d628785e-6381-4105-986f-60d965d056cf",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "Escalate"
+          },
+          {
+            "id": "e1ad6e76-8ebe-45a1-8b8f-41c3f3f05773",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "RegistrarAgendamento"
+          }
+        ]
+      },
+      "outro horário": {
+        "position": {
+          "x": 4480,
+          "y": 780
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "sem confirmação": {
+        "position": {
+          "x": 5600,
+          "y": 780
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "texto Iara voz": {
+        "position": {
+          "x": 3360,
+          "y": 1040
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "como confirmar?": {
+        "position": {
+          "x": 5320,
+          "y": 520
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "prod",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "bot-G6"
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          }
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "bot-G6",
+        "lexV2BotAliasName": "prod",
+        "conditionMetadata": [
+          {
+            "id": "b58f6152-1e92-4a1b-8826-bfbdec97711d",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConfirmarPorSMS"
+          },
+          {
+            "id": "281f4674-38e2-41e6-b54e-97e69ad1cf46",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConfirmarPorEmail"
+          },
+          {
+            "id": "2d7192c2-a56f-4394-b917-c1e3d5072b00",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ConfirmarPorWhatsApp"
+          },
+          {
+            "id": "03932f0d-266b-45ff-ab79-f8d3f65e8773",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SemConfirmacao"
+          },
+          {
+            "id": "d9c53f50-a04a-45aa-8451-fea677dbe367",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SinaisDeUrgencia"
+          },
+          {
+            "id": "fb9dbd92-2703-4edc-8c06-eb36f45ee24b",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "FalarComAtendente"
+          },
+          {
+            "id": "8a72b37f-aed5-4d0d-9452-70ff2a2e935a",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "OutroAssunto"
+          }
+        ]
+      },
+      "quer whatsapp": {
+        "position": {
+          "x": 5600,
+          "y": 1040
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "sussurro atendente": {
+        "position": {
+          "x": 4760,
+          "y": -260
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "EventHooks": {
+            "AgentWhisper": {
+              "displayName": "sussurro Iara"
+            }
+          }
+        },
+        "contactFlow": {
+          "text": "sussurro Iara",
+          "id": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_SUSSURRO_IARA>"
+        },
+        "customerOrAgent": false
+      },
+      "prioridade 1": {
+        "position": {
+          "x": 3647.2,
+          "y": -516
+        },
+        "isFriendlyName": true
+      },
+      "é urgência?": {
+        "position": {
+          "x": 4200,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "d57543ca-3759-457c-89d3-37b3e1f4b9b1",
+            "operator": {
+              "name": "Contains",
+              "value": "Contains",
+              "shortDisplay": "contains"
+            },
+            "value": "urgen"
+          },
+          {
+            "id": "63e8ee81-0336-44cc-aff6-c05c5f37173b",
+            "operator": {
+              "name": "Contains",
+              "value": "Contains",
+              "shortDisplay": "contains"
+            },
+            "value": "Urgen"
+          },
+          {
+            "id": "aa7e6f1d-e710-41a0-a557-9be16afe3fde",
+            "operator": {
+              "name": "Contains",
+              "value": "Contains",
+              "shortDisplay": "contains"
+            },
+            "value": "URGEN"
+          }
+        ]
+      },
+      "urgência": {
+        "position": {
+          "x": 3360,
+          "y": -520
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "canal urgência?": {
+        "position": {
+          "x": 3921.6,
+          "y": -767.2
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "f9000a48-71b7-4690-8087-a0980b014c63",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "CHAT"
+          }
+        ]
+      },
+      "aviso SAMU chat": {
+        "position": {
+          "x": 4200,
+          "y": -780
+        },
+        "isFriendlyName": true
+      }
+    },
+    "Annotations": [],
+    "name": "G6-Ajuste-final",
+    "description": "Fluxo da Iara - chat e voz (Guia Médico Med+)",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "TextToSpeechVoice": "ANA_PAULA",
+        "TextToSpeechEngine": "connect:agentic"
+      },
+      "Identifier": "voz",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "voz-KkikWFfDsU",
+        "Errors": [
+          {
+            "NextAction": "fila N1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "pt-BR"
+      },
+      "Identifier": "voz-KkikWFfDsU",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "fila N1",
+        "Errors": [
+          {
+            "NextAction": "fila N1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomAssistantArn": "arn:aws:wisdom:us-west-2:123456789012:assistant/<ASSISTANT_ID>"
+      },
+      "Identifier": "Iara",
+      "Type": "CreateWisdomSession",
+      "Transitions": {
+        "NextAction": "Iara-suw9lu6Lcl",
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomSessionArn": "$.Wisdom.SessionArn"
+      },
+      "Identifier": "Iara-suw9lu6Lcl",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Iara-67Y6PDlzNx",
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LexInitializationData": {
+          "InitialMessage": "$.Attributes.pedido $.Attributes.especialidade $.Attributes.cidade. A consulta é em nome de $.Attributes.nome $.Attributes.sobrenome."
+        },
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_IARA>/<ALIAS_ID_PROD>"
+        },
+        "LexSessionAttributes": {
+          "x-amz-lex:q-in-connect:ai-agent-arn": "$.Attributes.agenteArn"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "Iara-67Y6PDlzNx",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "deu erro",
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "o que a Iara fez?",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomAssistantArn": "arn:aws:wisdom:us-west-2:123456789012:assistant/<ASSISTANT_ID>"
+      },
+      "Identifier": "Iara de novo",
+      "Type": "CreateWisdomSession",
+      "Transitions": {
+        "NextAction": "Iara de novo-KcCOa77xQH",
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomSessionArn": "$.Wisdom.SessionArn"
+      },
+      "Identifier": "Iara de novo-KcCOa77xQH",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Iara de novo-WHSAfstCD4",
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "$.Attributes.textoIara",
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_IARA>/<ALIAS_ID_PROD>"
+        },
+        "LexSessionAttributes": {
+          "x-amz-lex:q-in-connect:ai-agent-arn": "$.Attributes.agenteArn"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "Iara de novo-WHSAfstCD4",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "deu erro",
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "o que a Iara fez?",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Achei aqui, $.Customer.FirstName!"
+      },
+      "Identifier": "achei voz",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Iara direto voz",
+        "Errors": [
+          {
+            "NextAction": "Iara direto voz",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ProfileRequestData": {
+          "ProfileId": "$.Customer.ProfileId",
+          "ContactId": "$.ContactId"
+        }
+      },
+      "Identifier": "vincula cadastro",
+      "Type": "AssociateContactToCustomerProfile",
+      "Transitions": {
+        "NextAction": "guarda nome",
+        "Errors": [
+          {
+            "NextAction": "guarda nome",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "nome": "$.Customer.FirstName",
+          "sobrenome": "$.Customer.LastName"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "guarda nome",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "canal da triagem",
+        "Errors": [
+          {
+            "NextAction": "canal da triagem",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Seu protocolo é $.Attributes.protocoloDito. Repetindo: $.Attributes.protocoloDito. No final do seu atendimento, se quiser, eu mando ele por SMS, e-mail ou WhatsApp."
+      },
+      "Identifier": "repete protocolo",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "pede telefone",
+        "Errors": [
+          {
+            "NextAction": "pede telefone",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "log",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "grava chat"
+      }
+    },
+    {
+      "Parameters": {
+        "ChatBehavior": {
+          "ChatAnalyticsBehavior": {
+            "Enabled": "True",
+            "AnalyticsLanguage": "pt-BR",
+            "AnalyticsModes": [
+              "ContactLens"
+            ],
+            "ConversationalAnalyticsRedactionConfiguration": {
+              "Enabled": "False"
+            },
+            "InFlightChatRedactionConfiguration": {
+              "Enabled": "False"
+            },
+            "SentimentConfiguration": {
+              "Enabled": "True"
+            }
+          }
+        }
+      },
+      "Identifier": "grava chat",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+      "Transitions": {
+        "NextAction": "voz",
+        "Errors": [
+          {
+            "NextAction": "voz",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "voz",
+            "ErrorType": "ChannelMismatch"
+          },
+          {
+            "NextAction": "voz",
+            "ErrorType": "InFlightRedactionConfigurationFailed"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "agenteArn": "arn:aws:wisdom:us-west-2:123456789012:ai-agent/<ASSISTANT_ID>/<AI_AGENT_ID_VOZ>:11",
+          "protocoloDito": "$.Attributes.protocoloFalado"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Iara voz",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "boas-vindas",
+        "Errors": [
+          {
+            "NextAction": "boas-vindas",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "canal da triagem",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "triagem",
+        "Conditions": [
+          {
+            "NextAction": "achei voz",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "triagem",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Seu protocolo é $.Attributes.protocoloDito. Repetindo: $.Attributes.protocoloDito. No final do seu atendimento, se quiser, eu mando ele por SMS, e-mail ou WhatsApp."
+      },
+      "Identifier": "repete protocolo 2",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "triagem",
+        "Errors": [
+          {
+            "NextAction": "triagem",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Vou te passar para um atendente. Ele já vai ver nossa conversa, então você não precisa repetir nada."
+      },
+      "Identifier": "avisa transferência",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "sussurro atendente",
+        "Errors": [
+          {
+            "NextAction": "transfere",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Tive um probleminha pra te passar pro atendente. Pode me chamar de novo? Se for emergência, liga pro SAMU no 192."
+      },
+      "Identifier": "fila cheia",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "fim",
+        "Errors": [
+          {
+            "NextAction": "fim",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "Achei aqui, $.Customer.FirstName! Me conta, como posso te ajudar?",
+        "LexSessionAttributes": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": "0.7",
+          "x-amz-lex:audio:end-timeout-ms:*:*": "2500",
+          "x-amz-lex:audio:max-length-ms:*:*": "12000"
+        },
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_G6>/<ALIAS_ID_PROD>"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "triagem",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "prepara Iara",
+        "Conditions": [
+          {
+            "NextAction": "urgência",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SinaisDeUrgencia"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer atendente",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FalarComAtendente"
+              ]
+            }
+          },
+          {
+            "NextAction": "prepara Iara",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConsultarEspecialidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "prepara Iara",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "BuscarPorLocalidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "prepara Iara",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "AgendarConsulta"
+              ]
+            }
+          },
+          {
+            "NextAction": "prepara Iara",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FallbackIntent"
+              ]
+            }
+          },
+          {
+            "NextAction": "outro assunto",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "OutroAssunto"
+              ]
+            }
+          },
+          {
+            "NextAction": "repete protocolo 2",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "RepetirProtocolo"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "prepara Iara",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "prepara Iara",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/queue/<QUEUE_ID>"
+      },
+      "Identifier": "fila N1",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "e550e9ef-d839-4e05-ace5-7cda093a2f0d",
+        "Errors": [
+          {
+            "NextAction": "e550e9ef-d839-4e05-ace5-7cda093a2f0d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "protocolo": "$.External.protocolo",
+          "protocoloFalado": "$.External.protocoloFalado"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "protocolo ok",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "voz ou chat?",
+        "Errors": [
+          {
+            "NextAction": "voz ou chat?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerQueue": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_FILA_DA_IARA>:1"
+        }
+      },
+      "Identifier": "e550e9ef-d839-4e05-ace5-7cda093a2f0d",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "gera protocolo",
+        "Errors": [
+          {
+            "NextAction": "gera protocolo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Oi! Aqui é a Iara, da Med+ Saúde. Seu protocolo é $.Attributes.protocoloDito."
+      },
+      "Identifier": "boas-vindas",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "pede telefone",
+        "Errors": [
+          {
+            "NextAction": "pede telefone",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "agenteArn": "arn:aws:wisdom:us-west-2:123456789012:ai-agent/<ASSISTANT_ID>/<AI_AGENT_ID_CHAT>:12",
+          "protocoloDito": "$.Attributes.protocolo"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Iara chat",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "boas-vindas",
+        "Errors": [
+          {
+            "NextAction": "boas-vindas",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "Pra eu achar seu cadastro, me fala o celular do titular, com DDD.",
+        "LexSessionAttributes": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": "0.9",
+          "x-amz-lex:audio:end-timeout-ms:*:*": "6000",
+          "x-amz-lex:audio:max-length-ms:*:*": "15000"
+        },
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_G6>/<ALIAS_ID_PROD>"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "pede telefone",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "deu erro",
+        "Conditions": [
+          {
+            "NextAction": "procura cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "InformarTelefone"
+              ]
+            }
+          },
+          {
+            "NextAction": "urgência",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SinaisDeUrgencia"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer atendente",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FalarComAtendente"
+              ]
+            }
+          },
+          {
+            "NextAction": "já tentou?",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConsultarEspecialidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "já tentou?",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "BuscarPorLocalidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "já tentou?",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "AgendarConsulta"
+              ]
+            }
+          },
+          {
+            "NextAction": "já tentou?",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FallbackIntent"
+              ]
+            }
+          },
+          {
+            "NextAction": "outro assunto",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "OutroAssunto"
+              ]
+            }
+          },
+          {
+            "NextAction": "repete protocolo",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "RepetirProtocolo"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "já tentou?",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ProfileRequestData": {
+          "IdentifierName": "_phone",
+          "IdentifierValue": "$.Lex.Slots.telefone"
+        },
+        "ProfileResponseData": [
+          "FirstName",
+          "LastName",
+          "City"
+        ]
+      },
+      "Identifier": "procura cadastro",
+      "Type": "GetCustomerProfile",
+      "Transitions": {
+        "NextAction": "vincula cadastro",
+        "Errors": [
+          {
+            "NextAction": "já tentou?",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "já tentou?",
+            "ErrorType": "MultipleFoundError"
+          },
+          {
+            "NextAction": "já tentou?",
+            "ErrorType": "NoneFoundError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "fim",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-west-2:123456789012:function:protocoloAtendimento",
+        "InvocationTimeLimitSeconds": "8",
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "canal": "$.Channel"
+        },
+        "ResponseValidation": {
+          "ResponseType": "JSON"
+        }
+      },
+      "Identifier": "gera protocolo",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "protocolo ok",
+        "Errors": [
+          {
+            "NextAction": "sem protocolo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "voz ou chat?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Iara chat",
+        "Conditions": [
+          {
+            "NextAction": "Iara voz",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Iara chat",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "protocolo": "$.ContactId",
+          "protocoloFalado": "$.ContactId"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "sem protocolo",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "voz ou chat?",
+        "Errors": [
+          {
+            "NextAction": "voz ou chat?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "1"
+      },
+      "Identifier": "já tentou?",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "sem cadastro",
+        "Conditions": [
+          {
+            "NextAction": "pede de novo",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "Não consegui achar esse número. Pode me passar de novo o celular do titular, com DDD?",
+        "LexSessionAttributes": {
+          "x-amz-lex:audio:end-confidence-threshold:*:*": "0.9",
+          "x-amz-lex:audio:end-timeout-ms:*:*": "6000",
+          "x-amz-lex:audio:max-length-ms:*:*": "15000"
+        },
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_G6>/<ALIAS_ID_PROD>"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "pede de novo",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "deu erro",
+        "Conditions": [
+          {
+            "NextAction": "procura cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "InformarTelefone"
+              ]
+            }
+          },
+          {
+            "NextAction": "urgência",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SinaisDeUrgencia"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer atendente",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FalarComAtendente"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConsultarEspecialidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "BuscarPorLocalidade"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "AgendarConsulta"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem cadastro",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FallbackIntent"
+              ]
+            }
+          },
+          {
+            "NextAction": "outro assunto",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "OutroAssunto"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "sem cadastro",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "transfere",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "fila cheia",
+        "Errors": [
+          {
+            "NextAction": "fila cheia",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "fila cheia",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "cadastro nao encontrado",
+          "resultado": "transferido"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "sem cadastro",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "avisa sem cadastro",
+        "Errors": [
+          {
+            "NextAction": "avisa sem cadastro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Não consegui achar seu cadastro. Vou te passar pra um atendente confirmar com você, tá?"
+      },
+      "Identifier": "avisa sem cadastro",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "sussurro atendente",
+        "Errors": [
+          {
+            "NextAction": "transfere",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "$.Lex.SessionAttributes.escalationReason",
+          "resultado": "transferido",
+          "motivoIara": "$.Lex.SessionAttributes.escalationReason",
+          "resumoIara": "$.Lex.SessionAttributes.escalationSummary"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Iara passou",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "é urgência?",
+        "Errors": [
+          {
+            "NextAction": "é urgência?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Foi um prazer te atender! Qualquer coisa é só chamar. Até mais!"
+      },
+      "Identifier": "tchau",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "fim",
+        "Errors": [
+          {
+            "NextAction": "fim",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "outro assunto",
+          "resultado": "transferido"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "outro assunto",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "sussurro atendente",
+        "Errors": [
+          {
+            "NextAction": "transfere",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "pediu atendente",
+          "resultado": "transferido"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "quer atendente",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "sussurro atendente",
+        "Errors": [
+          {
+            "NextAction": "transfere",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "agendamento": "$.External.protocolo"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "volta pra Iara",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "como confirmar?",
+        "Errors": [
+          {
+            "NextAction": "como confirmar?",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "guia medico",
+          "resultado": "contido",
+          "pedido": "Procuro médico de",
+          "especialidade": "$.Lex.Slots.Especialidade",
+          "cidade": "$.Lex.Slots.Localidade"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "prepara Iara",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "canal da Iara",
+        "Errors": [
+          {
+            "NextAction": "canal da Iara",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Pronto! Consulta marcada com $.External.medico, $.External.diaSemana, $.External.data, às $.External.horario. Número do agendamento: $.External.protocolo."
+      },
+      "Identifier": "marcou",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "volta pra Iara",
+        "Errors": [
+          {
+            "NextAction": "volta pra Iara",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-west-2:123456789012:function:agendamentoGuiaMedico",
+        "InvocationTimeLimitSeconds": "8",
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "acao": "agendar",
+          "medico": "$.Lex.SessionAttributes.medico",
+          "especialidade": "$.Lex.SessionAttributes.especialidade",
+          "cidade": "$.Lex.SessionAttributes.cidade",
+          "data": "$.Lex.SessionAttributes.data",
+          "horario": "$.Lex.SessionAttributes.horario",
+          "nome": "$.Lex.SessionAttributes.nome"
+        },
+        "ResponseValidation": {
+          "ResponseType": "JSON"
+        }
+      },
+      "Identifier": "agenda",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "deu certo?",
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.External.status"
+      },
+      "Identifier": "deu certo?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "outro horário",
+        "Conditions": [
+          {
+            "NextAction": "marcou",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "agendado"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "outro horário",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "canal da Iara",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Iara",
+        "Conditions": [
+          {
+            "NextAction": "texto Iara voz",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Iara",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "guia medico",
+          "resultado": "contido",
+          "textoIara": "Me conta, como posso te ajudar?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Iara direto voz",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Como não tive resposta, vou encerrar por aqui. Se precisar, é só chamar!"
+      },
+      "Identifier": "sem resposta",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "fim",
+        "Errors": [
+          {
+            "NextAction": "fim",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "confirmacao": "sms",
+          "textoIara": "Anotado, sua preferência é SMS. Quer ajuda com mais alguma coisa?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "quer sms",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "confirmacao": "email",
+          "textoIara": "Anotado, sua preferência é e-mail. Quer ajuda com mais alguma coisa?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "quer email",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "erro",
+          "resultado": "transferido"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "deu erro",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "avisa transferência",
+        "Errors": [
+          {
+            "NextAction": "avisa transferência",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Lex.SessionAttributes.Tool"
+      },
+      "Identifier": "o que a Iara fez?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "deu erro",
+        "Conditions": [
+          {
+            "NextAction": "tchau",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Complete"
+              ]
+            }
+          },
+          {
+            "NextAction": "Iara passou",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalate"
+              ]
+            }
+          },
+          {
+            "NextAction": "agenda",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "RegistrarAgendamento"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "deu erro",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "textoIara": "Desculpe, esse horário não tá disponível. Qual outro melhor dia ou horário pra você?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "outro horário",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "confirmacao": "nenhuma",
+          "textoIara": "Tudo bem! Quer ajuda com mais alguma coisa?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "sem confirmação",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "textoIara": "Pra eu já procurar o médico certo, me conta com calma o que você está sentindo e em qual cidade."
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "texto Iara voz",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "Quer receber a confirmação e o protocolo por SMS, e-mail ou WhatsApp?",
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-west-2:123456789012:bot-alias/<BOT_ID_G6>/<ALIAS_ID_PROD>"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "300"
+        }
+      },
+      "Identifier": "como confirmar?",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "sem confirmação",
+        "Conditions": [
+          {
+            "NextAction": "quer sms",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConfirmarPorSMS"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer email",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConfirmarPorEmail"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer whatsapp",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ConfirmarPorWhatsApp"
+              ]
+            }
+          },
+          {
+            "NextAction": "sem confirmação",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SemConfirmacao"
+              ]
+            }
+          },
+          {
+            "NextAction": "urgência",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SinaisDeUrgencia"
+              ]
+            }
+          },
+          {
+            "NextAction": "quer atendente",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "FalarComAtendente"
+              ]
+            }
+          },
+          {
+            "NextAction": "outro assunto",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "OutroAssunto"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "sem resposta",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "sem confirmação",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "sem confirmação",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "confirmacao": "whatsapp",
+          "textoIara": "Anotado, sua preferência é WhatsApp. Quer ajuda com mais alguma coisa?"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "quer whatsapp",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Iara de novo",
+        "Errors": [
+          {
+            "NextAction": "Iara de novo",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "AgentWhisper": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/contact-flow/<FLOW_ID_SUSSURRO_IARA>"
+        },
+        "EventHooksConfiguration": {
+          "AgentWhisper": {
+            "DisableExecution": "false"
+          }
+        }
+      },
+      "Identifier": "sussurro atendente",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "transfere",
+        "Errors": [
+          {
+            "NextAction": "transfere",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueuePriority": "1"
+      },
+      "Identifier": "prioridade 1",
+      "Type": "UpdateContactRoutingBehavior",
+      "Transitions": {
+        "NextAction": "sussurro atendente"
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Lex.SessionAttributes.escalationReason"
+      },
+      "Identifier": "é urgência?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "avisa transferência",
+        "Conditions": [
+          {
+            "NextAction": "canal urgência?",
+            "Condition": {
+              "Operator": "TextContains",
+              "Operands": [
+                "urgen"
+              ]
+            }
+          },
+          {
+            "NextAction": "canal urgência?",
+            "Condition": {
+              "Operator": "TextContains",
+              "Operands": [
+                "Urgen"
+              ]
+            }
+          },
+          {
+            "NextAction": "canal urgência?",
+            "Condition": {
+              "Operator": "TextContains",
+              "Operands": [
+                "URGEN"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "avisa transferência",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "motivo": "urgencia",
+          "resultado": "transferido"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "urgência",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "prioridade 1",
+        "Errors": [
+          {
+            "NextAction": "prioridade 1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "canal urgência?",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "urgência",
+        "Conditions": [
+          {
+            "NextAction": "aviso SAMU chat",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CHAT"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "urgência",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Se for uma emergência, ligue agora para o SAMU no 192 ou vá ao pronto-socorro mais próximo. Vou te passar para um atendente com prioridade."
+      },
+      "Identifier": "aviso SAMU chat",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "urgência",
+        "Errors": [
+          {
+            "NextAction": "urgência",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

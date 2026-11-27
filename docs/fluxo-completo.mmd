@@ -1,0 +1,195 @@
+flowchart LR
+    nvoz["voz<br/><small>UpdateContactTextToSpeechVoice</small>"]
+    nvoz_KkikWFfDsU["voz-KkikWFfDsU<br/><small>UpdateContactData</small>"]
+    nIara["Iara<br/><small>CreateWisdomSession</small>"]
+    nIara_suw9lu6Lcl["Iara-suw9lu6Lcl<br/><small>UpdateContactData</small>"]
+    nIara_67Y6PDlzNx["Iara-67Y6PDlzNx<br/><small>ConnectParticipantWithLexBot</small>"]
+    nIara_de_novo["Iara de novo<br/><small>CreateWisdomSession</small>"]
+    nIara_de_novo_KcCOa77xQH["Iara de novo-KcCOa77xQH<br/><small>UpdateContactData</small>"]
+    nIara_de_novo_WHSAfstCD4["Iara de novo-WHSAfstCD4<br/><small>ConnectParticipantWithLexBot</small>"]
+    nachei_voz["achei voz<br/><small>MessageParticipant</small>"]
+    nvincula_cadastro["vincula cadastro<br/><small>AssociateContactToCustomerProfile</small>"]
+    nguarda_nome["guarda nome<br/><small>UpdateContactAttributes</small>"]
+    nrepete_protocolo["repete protocolo<br/><small>MessageParticipant</small>"]
+    nlog["log<br/><small>UpdateFlowLoggingBehavior</small>"]
+    ngrava_chat["grava chat<br/><small>UpdateContactRecordingAndAnalyticsBehavior</small>"]
+    nIara_voz["Iara voz<br/><small>UpdateContactAttributes</small>"]
+    ncanal_da_triagem{"canal da triagem<br/><small>Compare</small>"}
+    nrepete_protocolo_2["repete protocolo 2<br/><small>MessageParticipant</small>"]
+    navisa_transferência["avisa transferência<br/><small>MessageParticipant</small>"]
+    nfila_cheia["fila cheia<br/><small>MessageParticipant</small>"]
+    ntriagem["triagem<br/><small>ConnectParticipantWithLexBot</small>"]
+    nfila_N1["fila N1<br/><small>UpdateContactTargetQueue</small>"]
+    nprotocolo_ok["protocolo ok<br/><small>UpdateContactAttributes</small>"]
+    ne550e9ef_d839_4e05_ace5_7cda093a2f0d["fila da Iara (hook)<br/><small>UpdateContactEventHooks</small>"]
+    nboas_vindas["boas-vindas<br/><small>MessageParticipant</small>"]
+    nIara_chat["Iara chat<br/><small>UpdateContactAttributes</small>"]
+    npede_telefone["pede telefone<br/><small>ConnectParticipantWithLexBot</small>"]
+    nprocura_cadastro["procura cadastro<br/><small>GetCustomerProfile</small>"]
+    nfim(["fim<br/><small>DisconnectParticipant</small>"])
+    ngera_protocolo["gera protocolo<br/><small>InvokeLambdaFunction</small>"]
+    nvoz_ou_chat_{"voz ou chat?<br/><small>Compare</small>"}
+    nsem_protocolo["sem protocolo<br/><small>UpdateContactAttributes</small>"]
+    njá_tentou_{"já tentou?<br/><small>Loop</small>"}
+    npede_de_novo["pede de novo<br/><small>ConnectParticipantWithLexBot</small>"]
+    ntransfere["transfere<br/><small>TransferContactToQueue</small>"]
+    nsem_cadastro["sem cadastro<br/><small>UpdateContactAttributes</small>"]
+    navisa_sem_cadastro["avisa sem cadastro<br/><small>MessageParticipant</small>"]
+    nIara_passou["Iara passou<br/><small>UpdateContactAttributes</small>"]
+    ntchau["tchau<br/><small>MessageParticipant</small>"]
+    noutro_assunto["outro assunto<br/><small>UpdateContactAttributes</small>"]
+    nquer_atendente["quer atendente<br/><small>UpdateContactAttributes</small>"]
+    nvolta_pra_Iara["volta pra Iara<br/><small>UpdateContactAttributes</small>"]
+    nprepara_Iara["prepara Iara<br/><small>UpdateContactAttributes</small>"]
+    nmarcou["marcou<br/><small>MessageParticipant</small>"]
+    nagenda["agenda<br/><small>InvokeLambdaFunction</small>"]
+    ndeu_certo_{"deu certo?<br/><small>Compare</small>"}
+    ncanal_da_Iara{"canal da Iara<br/><small>Compare</small>"}
+    nIara_direto_voz["Iara direto voz<br/><small>UpdateContactAttributes</small>"]
+    nsem_resposta["sem resposta<br/><small>MessageParticipant</small>"]
+    nquer_sms["quer sms<br/><small>UpdateContactAttributes</small>"]
+    nquer_email["quer email<br/><small>UpdateContactAttributes</small>"]
+    ndeu_erro["deu erro<br/><small>UpdateContactAttributes</small>"]
+    no_que_a_Iara_fez_{"o que a Iara fez?<br/><small>Compare</small>"}
+    noutro_horário["outro horário<br/><small>UpdateContactAttributes</small>"]
+    nsem_confirmação["sem confirmação<br/><small>UpdateContactAttributes</small>"]
+    ntexto_Iara_voz["texto Iara voz<br/><small>UpdateContactAttributes</small>"]
+    ncomo_confirmar_["como confirmar?<br/><small>ConnectParticipantWithLexBot</small>"]
+    nquer_whatsapp["quer whatsapp<br/><small>UpdateContactAttributes</small>"]
+    nsussurro_atendente["sussurro atendente<br/><small>UpdateContactEventHooks</small>"]
+    nprioridade_1["prioridade 1<br/><small>UpdateContactRoutingBehavior</small>"]
+    né_urgência_{"é urgência?<br/><small>Compare</small>"}
+    nurgência["urgência<br/><small>UpdateContactAttributes</small>"]
+    ncanal_urgência_{"canal urgência?<br/><small>Compare</small>"}
+    naviso_SAMU_chat["aviso SAMU chat<br/><small>MessageParticipant</small>"]
+    nvoz --> nvoz_KkikWFfDsU
+    nvoz -.->|"NoMatchingError"| nfila_N1
+    nvoz_KkikWFfDsU --> nfila_N1
+    nIara --> nIara_suw9lu6Lcl
+    nIara -.->|"NoMatchingError"| ndeu_erro
+    nIara_suw9lu6Lcl --> nIara_67Y6PDlzNx
+    nIara_suw9lu6Lcl -.->|"NoMatchingError"| ndeu_erro
+    nIara_67Y6PDlzNx --> ndeu_erro
+    nIara_67Y6PDlzNx -.->|"InputTimeLimitExceeded"| nsem_resposta
+    nIara_67Y6PDlzNx -.->|"NoMatchingCondition"| no_que_a_Iara_fez_
+    nIara_de_novo --> nIara_de_novo_KcCOa77xQH
+    nIara_de_novo -.->|"NoMatchingError"| ndeu_erro
+    nIara_de_novo_KcCOa77xQH --> nIara_de_novo_WHSAfstCD4
+    nIara_de_novo_KcCOa77xQH -.->|"NoMatchingError"| ndeu_erro
+    nIara_de_novo_WHSAfstCD4 --> ndeu_erro
+    nIara_de_novo_WHSAfstCD4 -.->|"InputTimeLimitExceeded"| nsem_resposta
+    nIara_de_novo_WHSAfstCD4 -.->|"NoMatchingCondition"| no_que_a_Iara_fez_
+    nachei_voz --> nIara_direto_voz
+    nvincula_cadastro --> nguarda_nome
+    nguarda_nome --> ncanal_da_triagem
+    nrepete_protocolo --> npede_telefone
+    nlog --> ngrava_chat
+    ngrava_chat --> nvoz
+    nIara_voz --> nboas_vindas
+    ncanal_da_triagem --> ntriagem
+    ncanal_da_triagem -->|"VOICE"| nachei_voz
+    nrepete_protocolo_2 --> ntriagem
+    navisa_transferência --> nsussurro_atendente
+    navisa_transferência -.->|"NoMatchingError"| ntransfere
+    nfila_cheia --> nfim
+    ntriagem --> nprepara_Iara
+    ntriagem -->|"SinaisDeUrgencia"| nurgência
+    ntriagem -->|"FalarComAtendente"| nquer_atendente
+    ntriagem -->|"ConsultarEspecialidade"| nprepara_Iara
+    ntriagem -->|"BuscarPorLocalidade"| nprepara_Iara
+    ntriagem -->|"AgendarConsulta"| nprepara_Iara
+    ntriagem -->|"FallbackIntent"| nprepara_Iara
+    ntriagem -->|"OutroAssunto"| noutro_assunto
+    ntriagem -->|"RepetirProtocolo"| nrepete_protocolo_2
+    ntriagem -.->|"InputTimeLimitExceeded"| nsem_resposta
+    nfila_N1 --> ne550e9ef_d839_4e05_ace5_7cda093a2f0d
+    nprotocolo_ok --> nvoz_ou_chat_
+    ne550e9ef_d839_4e05_ace5_7cda093a2f0d --> ngera_protocolo
+    nboas_vindas --> npede_telefone
+    nIara_chat --> nboas_vindas
+    npede_telefone --> ndeu_erro
+    npede_telefone -->|"InformarTelefone"| nprocura_cadastro
+    npede_telefone -->|"SinaisDeUrgencia"| nurgência
+    npede_telefone -->|"FalarComAtendente"| nquer_atendente
+    npede_telefone -->|"ConsultarEspecialidade"| njá_tentou_
+    npede_telefone -->|"BuscarPorLocalidade"| njá_tentou_
+    npede_telefone -->|"AgendarConsulta"| njá_tentou_
+    npede_telefone -->|"FallbackIntent"| njá_tentou_
+    npede_telefone -->|"OutroAssunto"| noutro_assunto
+    npede_telefone -->|"RepetirProtocolo"| nrepete_protocolo
+    npede_telefone -.->|"InputTimeLimitExceeded"| nsem_resposta
+    npede_telefone -.->|"NoMatchingCondition"| njá_tentou_
+    nprocura_cadastro --> nvincula_cadastro
+    nprocura_cadastro -.->|"NoMatchingError"| njá_tentou_
+    nprocura_cadastro -.->|"MultipleFoundError"| njá_tentou_
+    nprocura_cadastro -.->|"NoneFoundError"| njá_tentou_
+    ngera_protocolo --> nprotocolo_ok
+    ngera_protocolo -.->|"NoMatchingError"| nsem_protocolo
+    nvoz_ou_chat_ --> nIara_chat
+    nvoz_ou_chat_ -->|"VOICE"| nIara_voz
+    nsem_protocolo --> nvoz_ou_chat_
+    njá_tentou_ --> nsem_cadastro
+    njá_tentou_ -->|"ContinueLooping"| npede_de_novo
+    njá_tentou_ -->|"DoneLooping"| nsem_cadastro
+    npede_de_novo --> ndeu_erro
+    npede_de_novo -->|"InformarTelefone"| nprocura_cadastro
+    npede_de_novo -->|"SinaisDeUrgencia"| nurgência
+    npede_de_novo -->|"FalarComAtendente"| nquer_atendente
+    npede_de_novo -->|"ConsultarEspecialidade"| nsem_cadastro
+    npede_de_novo -->|"BuscarPorLocalidade"| nsem_cadastro
+    npede_de_novo -->|"AgendarConsulta"| nsem_cadastro
+    npede_de_novo -->|"FallbackIntent"| nsem_cadastro
+    npede_de_novo -->|"OutroAssunto"| noutro_assunto
+    npede_de_novo -.->|"InputTimeLimitExceeded"| nsem_resposta
+    npede_de_novo -.->|"NoMatchingCondition"| nsem_cadastro
+    ntransfere --> nfila_cheia
+    nsem_cadastro --> navisa_sem_cadastro
+    navisa_sem_cadastro --> nsussurro_atendente
+    navisa_sem_cadastro -.->|"NoMatchingError"| ntransfere
+    nIara_passou --> né_urgência_
+    ntchau --> nfim
+    noutro_assunto --> nsussurro_atendente
+    noutro_assunto -.->|"NoMatchingError"| ntransfere
+    nquer_atendente --> nsussurro_atendente
+    nquer_atendente -.->|"NoMatchingError"| ntransfere
+    nvolta_pra_Iara --> ncomo_confirmar_
+    nprepara_Iara --> ncanal_da_Iara
+    nmarcou --> nvolta_pra_Iara
+    nagenda --> ndeu_certo_
+    nagenda -.->|"NoMatchingError"| ndeu_erro
+    ndeu_certo_ --> noutro_horário
+    ndeu_certo_ -->|"agendado"| nmarcou
+    ncanal_da_Iara --> nIara
+    ncanal_da_Iara -->|"VOICE"| ntexto_Iara_voz
+    nIara_direto_voz --> nIara_de_novo
+    nsem_resposta --> nfim
+    nquer_sms --> nIara_de_novo
+    nquer_email --> nIara_de_novo
+    ndeu_erro --> navisa_transferência
+    no_que_a_Iara_fez_ --> ndeu_erro
+    no_que_a_Iara_fez_ -->|"Complete"| ntchau
+    no_que_a_Iara_fez_ -->|"Escalate"| nIara_passou
+    no_que_a_Iara_fez_ -->|"RegistrarAgendamento"| nagenda
+    noutro_horário --> nIara_de_novo
+    nsem_confirmação --> nIara_de_novo
+    ntexto_Iara_voz --> nIara_de_novo
+    ncomo_confirmar_ --> nsem_confirmação
+    ncomo_confirmar_ -->|"ConfirmarPorSMS"| nquer_sms
+    ncomo_confirmar_ -->|"ConfirmarPorEmail"| nquer_email
+    ncomo_confirmar_ -->|"ConfirmarPorWhatsApp"| nquer_whatsapp
+    ncomo_confirmar_ -->|"SemConfirmacao"| nsem_confirmação
+    ncomo_confirmar_ -->|"SinaisDeUrgencia"| nurgência
+    ncomo_confirmar_ -->|"FalarComAtendente"| nquer_atendente
+    ncomo_confirmar_ -->|"OutroAssunto"| noutro_assunto
+    ncomo_confirmar_ -.->|"InputTimeLimitExceeded"| nsem_resposta
+    nquer_whatsapp --> nIara_de_novo
+    nsussurro_atendente --> ntransfere
+    nprioridade_1 --> nsussurro_atendente
+    né_urgência_ --> navisa_transferência
+    né_urgência_ -->|"urgen"| ncanal_urgência_
+    né_urgência_ -->|"Urgen"| ncanal_urgência_
+    né_urgência_ -->|"URGEN"| ncanal_urgência_
+    nurgência --> nprioridade_1
+    ncanal_urgência_ --> nurgência
+    ncanal_urgência_ -->|"CHAT"| naviso_SAMU_chat
+    naviso_SAMU_chat --> nurgência

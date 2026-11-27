@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "escalationReason": {
+      "type": "string",
+      "description": "Motivo da transferência para o atendente",
+      "enum": ["urgencia", "pediu atendente", "fora da cobertura", "fora do escopo", "nao consegui resolver"]
+    },
+    "escalationSummary": {
+      "type": "string",
+      "description": "Resumo para o atendente, em português: o que o beneficiário pediu (especialidade, cidade), o que já foi oferecido e por que precisa de atendente.",
+      "maxLength": 300
+    }
+  },
+  "required": ["escalationReason", "escalationSummary"]
+}

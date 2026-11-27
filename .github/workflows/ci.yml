@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  testes-e-varredura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: pip install boto3 "moto[dynamodb]" pytest
+      - name: Testes das Lambdas
+        run: pytest lambdas/tests -v
+      - name: Varredura de dados sensíveis (ARN com conta real, e-mail, CPF, chaves)
+        run: python scripts/sanitizar_export.py --check .

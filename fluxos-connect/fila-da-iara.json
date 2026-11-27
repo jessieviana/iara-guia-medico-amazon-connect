@@ -1,0 +1,97 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "9037f1f4-7059-4b2f-9b91-bacede38aeb8",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "segue na fila": {
+        "position": {
+          "x": 768,
+          "y": 43.2
+        },
+        "isFriendlyName": true
+      },
+      "9037f1f4-7059-4b2f-9b91-bacede38aeb8": {
+        "position": {
+          "x": 264.8,
+          "y": 39.2
+        }
+      },
+      "Repetir prompts": {
+        "position": {
+          "x": 527.2,
+          "y": 40.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Messages": [
+            null,
+            {
+              "PromptId": {
+                "displayName": "CustomerHold.wav"
+              }
+            }
+          ]
+        },
+        "audio": [
+          {
+            "id": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/prompt/<RESOURCE_ID>",
+            "text": "CustomerHold.wav",
+            "type": "Prompt"
+          }
+        ]
+      }
+    },
+    "Annotations": [],
+    "name": "fila da Iara",
+    "description": "",
+    "type": "customerQueue",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "segue na fila",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "9037f1f4-7059-4b2f-9b91-bacede38aeb8",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Repetir prompts"
+      }
+    },
+    {
+      "Parameters": {
+        "Messages": [
+          {
+            "Text": "Você já está na fila. O atendente vai ver toda a nossa conversa, então você não precisa repetir nada. Se for uma emergência, ligue para o SAMU no 192."
+          },
+          {
+            "PromptId": "arn:aws:connect:us-west-2:123456789012:instance/<INSTANCE_ID>/prompt/<RESOURCE_ID>"
+          }
+        ],
+        "ContinueMessagingDuringInterrupt": "false"
+      },
+      "Identifier": "Repetir prompts",
+      "Type": "MessageParticipantIteratively",
+      "Transitions": {
+        "NextAction": "segue na fila",
+        "Errors": [
+          {
+            "NextAction": "segue na fila",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}
