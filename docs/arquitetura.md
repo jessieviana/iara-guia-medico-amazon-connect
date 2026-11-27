@@ -1,7 +1,6 @@
 # Arquitetura
 
 Região: `us-west-2`. Instância Amazon Connect única para **chat e voz**; o que muda por canal é só a configuração de voz e o agente de IA usado.
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/90017d88-9221-4c07-aac4-86345f615fdf" />
 
 ## Peças e responsabilidades
 
