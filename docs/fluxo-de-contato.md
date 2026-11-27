@@ -1,4 +1,5 @@
 # Fluxo de contato (chat e voz)
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/f0910816-b28a-4db7-b143-dcaea81d23a8" />
 
 Fluxo final **G6-Ajuste-final** (63 blocos), um só para os dois canais. Export sanitizado em [`../fluxos-connect/iara-fluxo-principal.json`](../fluxos-connect/iara-fluxo-principal.json). Nomes dos blocos como no designer do Connect.
 
