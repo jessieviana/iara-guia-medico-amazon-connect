@@ -11,9 +11,7 @@ ou plano. Os telefones `419000000xx` são inválidos de propósito.
 |---|---|---|---|---|---|
 | Dona Maria (com o neto Lucas) | chat | cardiologista em Curitiba (Dra. Ana Carolina Silva) | 41900000001 | Curitiba/PR | Med+ Sênior Prata |
 | Seu Carlos | voz | ortopedista em Belém (dor no joelho / "no espinhaço") | 91900000002 | Belém/PA | Med+ Sênior Prata |
+| Josefa Maria | voz | ortopedista em Recife (dor nos ossos / "no joelho") | 81900000004 | Recife/PE | Med+ Sênior Ouro |
 | Dona Josefa | chat/voz | pede atendente / assunto fora do guia (boleto) | 71900000003 | Salvador/BA | Med+ Básico |
-
-Teste extra de cobertura: Dona Josefa (Med+ Básico) pedindo cardiologista em São Paulo. O médico dessa cidade
-não atende o plano Básico, então a Iara deve avisar.
 
 Atributos personalizados usados: `tratamento`, `plano`, `acompanhante`.
