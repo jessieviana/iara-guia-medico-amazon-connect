@@ -1,135 +1,195 @@
-# Iara: guia médico por chat e voz no Amazon Connect
+# Iara — Guia Médico por Chat e Voz no Amazon Connect
 
-Assistente virtual de uma operadora de saúde fictícia (Med+ Saúde). O beneficiário fala ou escreve o que precisa, a Iara acha o médico no Guia Médico, agenda a consulta e, quando não resolve, passa para um atendente com o contexto já na tela.
+A **Iara** é uma assistente virtual de uma operadora de saúde fictícia, a Med+ Saúde. Pelo chat ou telefone, o beneficiário pode buscar médicos, consultar horários e agendar consultas. Quando necessário, a Iara transfere o atendimento para um agente humano, levando o contexto da conversa.
 
-Projeto em grupo (8 pessoas) do curso de extensão em Amazon Connect da Escola da Nuvem, Case 1. Entregue em 23/11/2026.
+Projeto acadêmico em grupo, desenvolvido por oito pessoas no **Case 1 do curso de extensão em Amazon Connect da Escola da Nuvem**. Entregue em 23/11/2026.
 
-[![Vídeo da apresentação](https://img.youtube.com/vi/dI8Z_fwjyCo/hqdefault.jpg)](https://www.youtube.com/watch?v=dI8Z_fwjyCo)
+[![Vídeo da apresentação e demonstração](https://img.youtube.com/vi/dI8Z_fwjyCo/hqdefault.jpg)](https://www.youtube.com/watch?v=dI8Z_fwjyCo)
 
-[Vídeo da apresentação e demo](https://www.youtube.com/watch?v=dI8Z_fwjyCo) · [Arquitetura](docs/arquitetura.md) · [Fluxo de contato](docs/fluxo-de-contato.md) · [Testes](docs/testes-e-resultados.md) · [Segurança](docs/seguranca-e-privacidade.md)
+**Documentação:** [Arquitetura](docs/arquitetura.md) · [Fluxo de contato](docs/evidencias/07b-fluxo-principal.png) · [Testes e resultados](docs/testes-e-resultados.md) · [Segurança e privacidade](docs/seguranca-e-privacidade.md)
 
-## Equipe e contribuições
-
-A Iara é um projeto do Grupo 6 da Escola da Nuvem, feito em equipe de oito pessoas. Na prática todo mundo passou por várias partes para praticar (fluxo, prompts, testes), então a tabela mostra o que cada pessoa assumiu mais de perto.
-
-| Pessoa | Frente | O que fez | LinkedIn |
-| --- | --- | --- | --- |
-| Daniel Villegas | Fluxos de atendimento e voz | Desenhou o esboço do fluxo ponta a ponta, iniciou o fluxo de voz em linguagem natural para o público idoso e publicou o fluxo de chat e voz em pt-BR, com protocolo, fila AgenteN1, urgência com prioridade e atributos de motivo e resultado para o atendente e as métricas. | [LinkedIn](https://www.linkedin.com/in/vdaniel07/) |
-| Jéssica Viana | Bot, IA generativa e governança | Bot Lex de triagem, agentes de IA da Iara no Q in Connect, Lambdas e DynamoDB de protocolo e agendamento, depuração pelo CloudWatch, widget do site, organização da squad no Trello e demonstrações com a Ana Paula (detalhes abaixo). | [LinkedIn](https://linkedin.com/in/jessieviana) |
-| Ana Paula Tavares Lopes | Conversação e linguagem natural | Intenções `BuscarPorLocalidade` e `AgendarConsulta` no Lex: frases de exemplo em linguagem natural, slots de especialidade, cidade, data e horário e a confirmação do agendamento. Conduziu com a Jéssica as demonstrações de chat e voz. | [LinkedIn](https://www.linkedin.com/in/aptlopes/) |
-| Lucivaldo Junior | Cloud, dados e portal web | Desenvolveu o site Med+Saúde conforme os requisitos do documento oficial do Case 1, conectando a simulação do chat online e reunindo a documentação do grupo. Na Frente C, provisionou o S3 (`dados-guia-medico`), estruturou a base de conhecimento única para o Q in Connect e cuidou da governança de dados compatível com a LGPD. | [LinkedIn](https://www.linkedin.com/in/lucivaldojr/) |
-| Camila Landy Fernandes de Oliveira | Análise de dados, métricas e QA | Configurou inicialmente o Customer Profiles com os perfis de demonstração, que permitem à Iara identificar o beneficiário pelo telefone. Responsável pelos testes integrados de chat, voz e transbordo para o atendente e pelo dashboard de TMA e volume. | [LinkedIn](https://www.linkedin.com/in/camila-landy-fernandes-de-oliveira/) |
-
-### O que fizemos em detalhes
-
-- O bot Lex de triagem, as intenções e os sinônimos de especialidade (as intenções de busca e agendamento são da Ana Paula).
-- Ajustes na base do Guia Médico no S3 e na base de conhecimento do Q in Connect (a estrutura foi do Lucivaldo e os dados dos médicos, do Felipe).
-- Os prompts e a configuração dos agentes da Iara no chat e na voz, usando o tipo de agente orquestrador de self-service do Q in Connect, e a ferramenta `Escalate` personalizada.
-- As tabelas do DynamoDB (agendamentos e protocolos) e a Lambda de protocolo.
-- Cadastro e ajustes de beneficiários de teste no Customer Profiles, a partir da configuração inicial da Camila.
-- Parte do fluxo de contato, que o Daniel fez o esboço ponta a ponta e refinou depois, e o fluxo de fila da Iara.
-- A análise dos erros nos logs do CloudWatch durante os testes.
-- Administração da instância do Connect e integração do widget de chat e da chamada pela web.
-- Testes de ponta a ponta no chat e na voz, atendendo como agente N1.
-- Neste repositório: testes automatizados das Lambdas, script de sanitização dos exports e a documentação.
+---
 
 ## O que a Iara faz
 
-- Atende no chat e no telefone com o mesmo fluxo de contato.
-- Dá o protocolo logo na primeira mensagem (na voz, número por número).
-- Pede o telefone, acha o cadastro no Customer Profiles e chama a pessoa pelo nome. Se o número vem errado, dá uma segunda chance.
-- Entende pedidos como "médico de osso em Curitiba" ou "batedeira no coração", consulta a base do Guia Médico e oferece horários.
-- Confirma o dia e o horário antes de agendar. O agendamento é gravado por uma Lambda no DynamoDB, que não deixa marcar dois no mesmo horário.
-- Se a pessoa relata algo grave (dor forte no peito, por exemplo), orienta ligar para o SAMU 192 e transfere para o atendente humano com prioridade 1.
-- Se não resolve, ou se a pessoa pede um atendente, transfere para a fila. No chat o atendente vê a conversa; na voz ouve um resumo (nome, protocolo, motivo) antes de falar.
+- Atende pelo chat e pela voz, utilizando o mesmo fluxo de contato.
+- Gera um protocolo no início do atendimento e, na voz, informa os dígitos individualmente.
+- Identifica o beneficiário pelo telefone usando o Amazon Connect Customer Profiles.
+- Permite buscar médicos por especialidade, cidade e disponibilidade, interpretando expressões em linguagem natural.
+- Consulta a base do Guia Médico e apresenta opções de horários.
+- Confirma a data e o horário antes de realizar o agendamento.
+- Registra os agendamentos em uma tabela do DynamoDB por meio de uma AWS Lambda, que valida os dados e impede a reserva duplicada de um mesmo horário.
+- Reconhece situações de urgência, como relato de dor forte no peito, orienta a ligar para o SAMU (192) e realiza o transbordo para o atendimento humano com prioridade 1.
+- Transfere a conversa para a fila de atendimento quando não consegue resolver a solicitação ou quando o beneficiário pede um atendente.
+
+No chat, o atendente recebe o histórico da conversa. Na voz, um fluxo de sussurro apresenta nome, protocolo, motivo e resumo do atendimento antes de iniciar a conversa.
 
 ## Como funciona
 
 ```mermaid
 flowchart LR
-    B([Beneficiário]) -->|chat ou voz| C[Amazon Connect<br/>fluxo de contato]
-    C --> L1[Lambda protocolo] --> D1[(DynamoDB)]
+    B([Beneficiário]) -->|Chat ou voz| C[Amazon Connect]
+    C --> L1[Lambda de protocolo] --> D1[(DynamoDB)]
     C --> CP[(Customer Profiles)]
-    C --> LX[Lex bot-G6<br/>triagem]
-    C --> QA[Q in Connect<br/>agente de IA]
-    QA --> S3[(S3<br/>Guia Médico)]
-    C --> L2[Lambda agendamento] --> D2[(DynamoDB)]
-    C -->|transbordo| N1[Atendente N1]
+    C --> LX[Amazon Lex V2]
+    C --> QA[Amazon Q in Connect]
+    QA --> S3[(S3 - Guia Médico)]
+    C --> L2[Lambda de agendamento] --> D2[(DynamoDB)]
+    C -->|Transferência| N1[Atendente N1]
 ```
 
-O Lex cuida do que precisa ser previsível: pedir telefone, detectar urgência, pedir atendente, "outro assunto" (boleto, cancelamento). O agente de IA do Q in Connect cuida da conversa: entender sintoma, cidade e data, e busca na base. Quando o agente decide agendar ou transferir, ele devolve a ação ao fluxo (Return to Control), e o fluxo chama a Lambda ou a fila. Quem grava no banco é a Lambda, depois de validar a data, o horário e os campos. O modelo nunca escreve direto.
+A solução combina serviços da AWS com responsabilidades distintas:
 
-## Problemas que apareceram e como resolvemos
+- **Amazon Connect:** orquestra os atendimentos, os fluxos de contato, as filas e as transferências.
+- **Amazon Lex V2:** identifica intenções previsíveis, como identificação, urgência, solicitação de atendente e outros assuntos.
+- **Amazon Q in Connect:** conduz a conversa com linguagem natural, interpreta a solicitação e consulta a base de conhecimento do Guia Médico.
+- **AWS Lambda:** executa as operações de protocolo e agendamento, validando os dados antes de gravá-los.
+- **Amazon DynamoDB:** armazena protocolos e agendamentos.
+- **Amazon S3:** armazena a base do Guia Médico.
 
-**"Dor no peito" caía em Ortopedia.** Num teste, o sinônimo "peito" empurrava a frase para a especialidade errada. Tirei o sinônimo, criei uma intenção própria de urgência no Lex e passamos a transferir com prioridade 1.
+Quando o agente de IA precisa realizar uma ação, ele devolve o controle ao fluxo do Amazon Connect (*Return to Control*). O fluxo então aciona a Lambda correspondente ou encaminha o atendimento para a fila. O modelo de IA não grava diretamente no banco de dados.
 
-**Urgência dita à Iara não ganhava prioridade.** O fluxo lia `escalationReason`, mas a ferramenta `Escalate` padrão do agente não tem esse campo. Só os parâmetros de entrada de uma ferramenta Return to Control viram atributos de sessão do Lex. O Daniel trocou pela `Escalate` personalizada, com schema (em `prompts/`).
+Para conhecer os componentes e as configurações da solução, consulte a [documentação da arquitetura](docs/arquitetura.md).
 
-**Na voz, a Iara falava em inglês só na hora de transferir para o atendente** O fluxo não criava a sessão do Q in Connect com o nosso agente, então nesse trecho valia o agente padrão. Passei o ARN da versão publicada do agente da Iara em um atributo (`agenteArn`) e o repassei ao Lex.
+## Problemas encontrados e soluções
 
-**Na voz, o telefone era pedido quatro vezes.** Deixamos o slot de telefone como não obrigatório e aumentamos os tempos de silêncio, porque quem tem mais idade, fala devagar.
+Durante a implementação e os testes, alguns comportamentos exigiram ajustes nos fluxos, nas intenções e na configuração dos agentes.
 
-**O atendente da voz não via nada.** Não existe transcrição na hora da transferência, então o Daniel criou um fluxo de sussurro que fala nome, protocolo, motivo e resumo antes da conversa.
+| Problema | Solução adotada |
+|---|---|
+| A expressão "dor no peito" era interpretada como Ortopedia. | Removemos o sinônimo ambíguo e criamos uma intenção específica de urgência no Lex. |
+| A urgência identificada pelo agente não recebia prioridade na transferência. | Criamos uma ferramenta `Escalate` personalizada, com parâmetros de entrada que permitem devolver os dados necessários ao fluxo. |
+| Na transferência por voz, a Iara falava em inglês. | Passamos o ARN da versão publicada do agente por meio do atributo `agenteArn`, permitindo utilizar o agente correto nessa etapa. |
+| O telefone era solicitado repetidamente na voz. | Deixamos o slot de telefone não obrigatório e ajustamos os tempos de silêncio para acomodar respostas mais lentas. |
+| O atendente não recebia o contexto da conversa por voz. | Criamos um fluxo de sussurro com nome, protocolo, motivo e resumo antes da transferência. |
+
+Esses ajustes foram importantes para tornar a experiência mais consistente nos canais de chat e voz.
 
 ## Resultados dos testes
 
-Testes de 16 e 17/11/2026, ambiente de teste, dados simulados:
+Testes realizados em 16 e 17/11/2026, em ambiente de teste e com dados simulados.
 
-| | |
-|---|---|
-| Atendimentos | 96 (68 chat, 28 voz) |
-| Resolvidos só pela Iara | 62,5% |
+| Indicador | Resultado |
+|---|---:|
+| Total de atendimentos | 96 |
+| Atendimentos por chat | 68 |
+| Atendimentos por voz | 28 |
+| Resolvidos somente pela Iara | 62,5% |
 | TMA quando a Iara resolve | 1 min 26 s |
 | TMA com atendente N1 | 1 min 46 s |
 
-Volume pequeno, então vale como direção e não como número de produção.
+Os resultados representam uma amostra de testes e servem como referência inicial, não como indicadores de operação em produção.
 
-## Melhorias que sugerimos
+## Testes automatizados
 
-Estes pontos ficaram fora porque não faziam parte do escopo de entrega do Case 1. Para uma versão de produção, nós faríamos:
-- A identificação é só pelo telefone. Em produção precisaria de um segundo fator (OTP), senão qualquer pessoa que souber o número de um titular ouviria o nome dele.
-- A Iara pergunta como a pessoa quer a confirmação (SMS, e-mail, WhatsApp) mas só registra a preferência. O envio não foi implementado.
-- A redação de dados pessoais do Contact Lens está desligada, e a voz não é gravada.
-- Tudo foi feito na mesma conta, sem ambientes separados e sem infraestrutura como código.
+As Lambdas possuem **14 casos de teste automatizados**, executados localmente com Pytest e Moto, sem necessidade de uma conta AWS.
 
-Mais detalhe em [`docs/seguranca-e-privacidade.md`](docs/seguranca-e-privacidade.md).
+Os testes contemplam cenários como agendamento bem-sucedido, horário ocupado, datas passadas, formatos inválidos, campos obrigatórios ausentes e validação do protocolo.
 
-## Rodando os testes
+Consulte [Testes e resultados](docs/testes-e-resultados.md) para conhecer os cenários e as instruções de execução.
 
-As Lambdas têm 14 testes que rodam sem conta AWS (usam o `moto`):
+## Limitações e melhorias futuras
 
-```bash
-pip install boto3 "moto[dynamodb]" pytest
-pytest lambdas/tests -v
+Alguns recursos ficaram fora do escopo do Case 1. Para uma eventual versão de produção, consideramos importantes as seguintes melhorias:
+
+- **Autenticação:** a identificação atual utiliza somente o telefone. Seria necessário implementar um segundo fator, como OTP, para evitar que alguém que conheça o número do titular tenha acesso às informações dele.
+- **Confirmação de agendamento:** a Iara pergunta se o beneficiário prefere receber a confirmação por SMS, e-mail ou WhatsApp, mas o envio efetivo dessas mensagens não foi implementado.
+- **Privacidade:** a redação de dados pessoais do Contact Lens está desativada e as chamadas de voz não são gravadas.
+- **Infraestrutura:** o projeto foi desenvolvido em uma única conta AWS, sem ambientes separados e sem infraestrutura como código (IaC).
+
+Mais informações estão disponíveis em [Segurança e privacidade](docs/seguranca-e-privacidade.md).
+
+## Equipe e contribuições
+
+Projeto desenvolvido pelo **Grupo 6 da Escola da Nuvem**, com oito integrantes.
+
+| Integrante | Frente e principais contribuições |
+|---|---|
+| Daniel Villegas | Fluxos de atendimento e voz: desenho do fluxo ponta a ponta, publicação dos fluxos de chat e voz em pt-BR, protocolo, fila Agente N1, prioridade de urgência e atributos para atendimento e métricas. |
+| Jéssica Viana | Bot e IA generativa: Lex, prompts e agentes de IA no Q in Connect, ferramenta `Escalate` personalizada, Lambdas e DynamoDB de protocolo e agendamento, análise de logs no CloudWatch, integração do widget de chat, testes e organização da squad. |
+| Ana Paula Tavares Lopes | Conversação e linguagem natural: intenções `BuscarPorLocalidade` e `AgendarConsulta` no Lex, frases de exemplo, slots de especialidade, cidade, data e horário, confirmação de agendamento e demonstrações de chat e voz com Jéssica. |
+| Lucivaldo Junior | Cloud, dados e portal web: desenvolvimento do site Med+ Saúde, integração da simulação de chat, provisionamento do S3, estruturação da base de conhecimento do Q in Connect e governança de dados. |
+| Camila Landy Fernandes de Oliveira | Dados, métricas e QA: configuração inicial do Customer Profiles, testes integrados de chat, voz e transferência e dashboard de TMA e volume. |
+
+Também fizeram parte do grupo: **Rebeca Espinoza Alves, Felipe Henrique Souza e Elizabeth Silva do Nascimento**.
+
+A equipe trabalhou de forma colaborativa, com participação de diferentes integrantes em atividades de fluxos, prompts, testes e documentação.
+
+### Contribuições neste repositório
+
+Além da implementação e dos testes realizados no ambiente de demonstração, este repositório reúne:
+
+- Testes automatizados das funções Lambda.
+- Script para sanitização de exports antes da publicação.
+- Exports sanitizados dos fluxos do Amazon Connect.
+- Prompts e schema da ferramenta personalizada.
+- Documentação técnica e diagramas da solução.
+
+## Estrutura do repositório
+
+```text
+├── .github/
+│   └── workflows/
+│       └── ci.yml                       # Pipeline de CI no GitHub Actions
+├── dados/
+│   └── beneficiarios-ficticios.md       # Dados e perfis fictícios para demonstração
+├── docs/
+│   ├── evidencias/                      # Prints, dashboards e evidências de execução/testes
+│   ├── apresentacao.md                  # Material de apresentação do projeto
+│   ├── arquitetura.md                   # Arquitetura, fluxos e integrações AWS
+│   ├── conformidade.md                  # Conformidade e diretrizes aplicáveis
+│   ├── licoes-aprendidas.md             # Lições aprendidas e resoluções durante o projeto
+│   ├── seguranca-e-privacidade.md       # Segurança, privacidade e boas práticas
+│   └── testes-e-resultados.md           # Cenários de teste e resultados obtidos
+├── fluxos-connect/
+│   ├── fila-da-iara.json                # Export sanitizado do fluxo da fila da Iara
+│   ├── iara-fluxo-principal.json        # Export sanitizado do fluxo principal do Connect
+│   ├── sussurro-iara.json               # Export sanitizado do fluxo de sussurro ao agente
+│   └── README.md                        # Instruções antes da importação dos fluxos
+├── lambdas/
+│   ├── agendamento/
+│   │   └── lambda_function.py           # Função Lambda de agendamento
+│   ├── protocolo/
+│   │   └── lambda_function.py           # Função Lambda de consulta/registro de protocolo
+│   └── tests/
+│       └── test_lambdas.py              # Testes automatizados das funções Lambda
+├── prompts/
+│   ├── ferramenta-escalate.schema.json  # Schema da ferramenta de escalonamento
+│   ├── iara-chat.v5.yaml                # Prompt do agente para canal de chat
+│   └── iara-voz.v5.yaml                 # Prompt do agente para canal de voz
+├── scripts/
+│   ├── flow_to_mermaid.py               # Conversão de fluxos para diagramas Mermaid
+│   ├── gerar_pdfs.py                    # Geração de PDFs a partir da documentação
+│   └── sanitizar_export.py              # Sanitização de exports antes da publicação
+├── .gitignore                           # Arquivos e diretórios ignorados pelo Git
+├── LICENSE                              # Licença de uso do repositório
+└── README.md                            # Documentação principal do projeto
 ```
 
-Eles cobrem agendamento com sucesso, horário ocupado, mesma vaga com grafia diferente, data passada, formatos inválidos, campos faltando e o formato do protocolo.
+Para reproduzir a solução em outra conta AWS, consulte primeiro [docs/arquitetura.md](docs/arquitetura.md). Antes de importar os fluxos, leia também [fluxos-connect/README.md](fluxos-connect/README.md), pois os identificadores específicos da conta foram substituídos por marcadores nos exports publicados.
 
-## Estrutura
+## Tecnologias utilizadas
 
-```
-lambdas/            agendamento e protocolo, com testes
-fluxos-connect/     export sanitizado do fluxo principal, da fila e do sussurro
-prompts/            prompts V5 do agente (chat e voz) e schema da Escalate
-docs/               arquitetura, fluxo, segurança, testes, conformidade, PDFs
-dados/              perfis de teste, todos fictícios
-scripts/            sanitizar_export.py (tira IDs e dados antes de publicar)
-```
-
-Para reproduzir em outra conta, siga o passo a passo de [`docs/arquitetura.md`](docs/arquitetura.md) e leia [`fluxos-connect/README.md`](fluxos-connect/README.md) antes de importar o fluxo (os IDs viraram marcadores).
-
-## Tecnologias
-
-Amazon Connect (fluxos, filas, Customer Profiles, Contact Lens, Agent Workspace), Amazon Lex V2, Amazon Q in Connect, AWS Lambda (Python), DynamoDB, S3, CloudWatch Logs.
-
-## Créditos
-
-Grupo 6, Escola da Nuvem: Daniel Villegas, Rebeca Espinoza Alves, Ana Paula Tavares Lopes, Lucivaldo Junior, Felipe Henrique Souza, Camila Landy Fernandes de Oliveira, Elizabeth Silva do Nascimento e Jéssica Viana. Contribuição de cada pessoa na seção [Equipe e contribuições](#equipe-e-contribuições).
+- **Atendimento e comunicação:** Amazon Connect, Contact Lens, Customer Profiles e Agent Workspace.
+- **Inteligência artificial:** Amazon Lex V2 e Amazon Q in Connect.
+- **Backend:** AWS Lambda (Python).
+- **Persistência e armazenamento:** Amazon DynamoDB e Amazon S3.
+- **Monitoramento:** Amazon CloudWatch Log Analytics.
+- **Testes:** Pytest e Moto.
+- **Documentação:** Markdown e Mermaid.
 
 ## Aviso
 
-Projeto realizado para fins acadêmicos. Med+ Saúde não existe, e médicos, beneficiários e telefones são inventados. Nada aqui é orientação médica.
+Este é um projeto acadêmico desenvolvido para fins de estudo e demonstração. A Med+ Saúde é fictícia. Médicos, beneficiários e telefones utilizados são dados inventados. A solução não realiza atendimentos reais e não deve ser utilizada como orientação médica.
+
+---
 
 ## In English
 
-Omnichannel (chat + voice) virtual assistant built on Amazon Connect for a fictional health insurer. It identifies the caller by phone (Customer Profiles), triages intent with Lex, searches a doctor directory through a Q in Connect AI agent, books appointments through Lambda and DynamoDB, and hands off to a human agent with context. Urgent symptoms are escalated with priority 1.
+**Iara** is an omnichannel virtual assistant (chat and voice) built with Amazon Connect for a fictional health insurance provider.
+
+It identifies beneficiaries through Amazon Connect Customer Profiles, uses Amazon Lex V2 for intent recognition and triage, and an Amazon Q in Connect AI agent to understand requests and search a medical directory stored in Amazon S3.
+
+Appointments are processed by AWS Lambda and stored in DynamoDB, with validation to prevent duplicate time slots. When human assistance is needed, Amazon Connect transfers the interaction to an agent with relevant context. Urgent symptoms can trigger priority-based escalation.
+
+This academic group project was developed by eight students as part of Escola da Nuvem's Amazon Connect extension course, Case 1, and delivered on November 23, 2026.
