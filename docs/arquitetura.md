@@ -1,4 +1,5 @@
 # Arquitetura
+<img width="1512" height="1062" alt="Arquitetura-Iara" src="https://github.com/user-attachments/assets/7be6940f-d1c0-4a8f-8dab-a22cb1597577" />
 
 Região: `us-west-2`. Instância Amazon Connect única para **chat e voz**; o que muda por canal é só a configuração de voz e o agente de IA usado.
 
@@ -18,38 +19,9 @@ Região: `us-west-2`. Instância Amazon Connect única para **chat e voz**; o qu
 | **Customer Profiles** | Perfis dos beneficiários; busca por telefone (`_phone`) |
 | **Contact Lens** | Análise de sentimento nos chats |
 
-## Divisão de papéis: Lex × agente de IA × Lambda
-
-```mermaid
-sequenceDiagram
-    participant B as Beneficiário
-    participant F as Fluxo Connect
-    participant X as Lex (triagem)
-    participant A as Agente de IA (Q in Connect)
-    participant L as Lambda agendamento
-    participant D as DynamoDB
-    B->>F: "Quero um cardiologista em Curitiba"
-    F->>X: intenção?
-    X-->>F: BuscarPorLocalidade (especialidade, cidade)
-    F->>A: conversa + contexto (nome, especialidade, cidade)
-    A->>A: Retrieve (Guia Médico no S3)
-    A-->>B: Dra. Ana Carolina Silva · horários…
-    B->>A: "quarta às 9:30, pode marcar"
-    A-->>B: Confirma: quarta 18/11 às 09:30, em nome de…?
-    B->>A: "sim"
-    A-->>F: Return to Control → RegistrarAgendamento(dados)
-    F->>L: invoca (síncrono, máx. 8 s)
-    L->>D: PutItem condicional (vaga única)
-    D-->>L: ok / ConditionalCheckFailed
-    L-->>F: status = agendado | horario_ocupado | data_invalida | erro_banco
-    F-->>B: "Pronto! Consulta marcada…" ou "esse horário não está disponível"
-```
-
 **Regra de ouro:** o agente propõe, o **fluxo executa**, a **Lambda valida**. O modelo nunca escreve direto no banco.
 
-> No diagrama acima o Lex faz a triagem **no chat**. Na **voz** o fluxo entrega direto à Iara depois de identificar o beneficiário (veja `fluxo-de-contato.md`).
-
-## Decisões de projeto
+## Decisões que melhoraram o projeto
 
 1. **Um bot de triagem para os dois canais.** Menos manutenção; o fluxo é um só.
 2. **Return to Control** nas ferramentas de ação (`RegistrarAgendamento`, `Escalate`): só os *parâmetros de entrada* da ferramenta viram atributos de sessão do Lex (`$.Lex.SessionAttributes.*`), que o fluxo lê. A `Escalate` padrão não tinha `escalationReason`/`escalationSummary`; foi trocada por uma personalizada com schema (`prompts/ferramenta-escalate.schema.json`) para classificar o motivo e dar prioridade 1 em urgência.
@@ -64,7 +36,6 @@ sequenceDiagram
 
 - 25 médicos · 17 especialidades · 15 cidades · quase todos "presencial e telemedicina".
 - Um bloco por médico (endereço, dias/horários, sintomas atendidos, convênios). A busca por **sintoma** é papel do Q in Connect; os sinônimos do Lex só cobrem o essencial.
-- Cuidado: se o Q ler uma pasta com o mesmo conteúdo em 4 formatos, importa 4 vezes. Configurar **um** arquivo.
 - Sintoma → especialidade é muitos-para-muitos ("peito": cardiologia, gastro, pneumologia), por isso a Iara apresenta opções em vez de decidir.
 
 ## Passo a passo resumido para reproduzir
