@@ -35,3 +35,6 @@ Executados no ambiente de teste, atendendo como `agenten1`.
 | Atendente recebe o contexto | Conversa (chat) e sussurro (voz) | ✅ | [chat](evidencias/09-atendente-n1.png) · [fluxo](evidencias/07d-fluxo-sussurro-iara.png) |
 
 Confiança do Lex nos testes: **0,91 a 1,0**.
+
+## 3. Dashboard
+Confira os resultados obtidos em 16 e 17/11 [dashboard](https://github.com/jessieviana/iara-guia-medico-amazon-connect/blob/main/docs/evidencias/15-dashboard-grupo.png)
