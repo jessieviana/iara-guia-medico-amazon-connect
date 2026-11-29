@@ -6,7 +6,7 @@ Projeto acadêmico em grupo, desenvolvido por oito pessoas no **Case 1 do curso 
 
 [![Vídeo da apresentação e demonstração](https://img.youtube.com/vi/dI8Z_fwjyCo/hqdefault.jpg)](https://www.youtube.com/watch?v=dI8Z_fwjyCo)
 
-**Documentação:** [Arquitetura](docs/arquitetura.md) · [Fluxo de contato](docs/evidencias/07b-fluxo-principal.png) · [Testes e resultados](docs/testes-e-resultados.md) · [Segurança e privacidade](docs/seguranca-e-privacidade.md)
+**Links:** [Portal web (demonstração)](https://luci-jr.github.io/amazon-connect-medsaude/#inicio) · [Arquitetura](docs/arquitetura.md) · [Fluxo de contato](docs/evidencias/07b-fluxo-principal.png) · [Testes e resultados](docs/testes-e-resultados.md) · [Segurança e privacidade](docs/seguranca-e-privacidade.md)
 
 ---
 
@@ -85,8 +85,9 @@ flowchart LR
     Telefone --> Flow
 ```
 
-A solução combina serviços da AWS com responsabilidades distintas:
+A solução combina serviços da AWS e uma camada web de apresentação com responsabilidades distintas:
 
+- **Portal do Beneficiário (Frontend):** aplicação web em Angular ([repositório do portal](https://github.com/luci-jr/amazon-connect-medsaude)) onde fica embarcado o widget de chat e chamada web da Iara, integrada ao Amazon Connect.
 - **Amazon Connect:** orquestra os atendimentos, os fluxos de contato, as filas e as transferências.
 - **Amazon Lex V2:** identifica intenções previsíveis, como identificação, urgência, solicitação de atendente e outros assuntos.
 - **Amazon Q in Connect:** conduz a conversa com linguagem natural, interpreta a solicitação e consulta a base de conhecimento do Guia Médico.
@@ -224,6 +225,7 @@ Para reproduzir a solução em outra conta AWS, consulte primeiro [docs/arquitet
 - **Monitoramento:** Amazon CloudWatch Log Analytics.
 - **Testes:** Pytest e Moto.
 - **Documentação:** Markdown e Mermaid.
+- **Frontend e portal web:** Angular, HTML, CSS, JavaScript/TypeScript e GitHub Pages.
 
 ## Aviso
 
