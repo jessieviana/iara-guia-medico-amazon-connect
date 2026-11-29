@@ -28,14 +28,61 @@ No chat, o atendente recebe o histórico da conversa. Na voz, um fluxo de sussur
 
 ```mermaid
 flowchart LR
-    B([Beneficiário]) -->|Chat ou voz| C[Amazon Connect]
-    C --> L1[Lambda de protocolo] --> D1[(DynamoDB)]
-    C --> CP[(Customer Profiles)]
-    C --> LX[Amazon Lex V2]
-    C --> QA[Amazon Q in Connect]
-    QA --> S3[(S3 - Guia Médico)]
-    C --> L2[Lambda de agendamento] --> D2[(DynamoDB)]
-    C -->|Transferência| N1[Atendente N1]
+    Beneficiario([Beneficiário])
+    Widget["Widget do site<br/>(chat e chamada web)"]
+    Telefone["Telefone<br/>(voz)"]
+
+    Beneficiario --> Widget
+    Beneficiario --> Telefone
+
+    subgraph AWS ["AWS Cloud (us-west-2)"]
+        direction LR
+
+        subgraph Connect ["Amazon Connect"]
+            direction TB
+            Profiles[("Customer Profiles")]
+            Flow["Contact Flow"]
+            Atendente["Atendente N1"]
+
+            Profiles <--> Flow
+            Flow -->|"transbordo<br/>Fila AgenteN1"| Atendente
+        end
+
+        subgraph IA ["IA conversacional"]
+            direction LR
+            Lex["Amazon Lex - 3 bots<br/>(triagem, Iara e telefone)"]
+            QConnect["Amazon Q in Connect<br/>(agente Iara)"]
+
+            Lex --> QConnect
+        end
+
+        subgraph Dados ["Dados"]
+            direction TB
+            S3[("Amazon S3<br/>(Guia Médico)")]
+            DDB_Prot[("DynamoDB<br/>(ProtocolosAtendimento)")]
+            DDB_Agend[("DynamoDB<br/>(AgendamentosGuiaMedico)")]
+        end
+
+        subgraph Lambdas ["Integrações (AWS Lambda)"]
+            direction TB
+            L_Prot["protocoloAtendimento"]
+            L_Agend["agendamentoGuiaMedico"]
+        end
+
+        CW[("CloudWatch<br/>(logs)")]
+
+        Flow <--> Lex
+        QConnect <-->|"base de conhecimento"| S3
+
+        Flow --> L_Prot --> DDB_Prot
+        Flow --> L_Agend --> DDB_Agend
+
+        Flow -.->|"logs do fluxo"| CW
+        Lambdas -.->|"logs"| CW
+    end
+
+    Widget --> Flow
+    Telefone --> Flow
 ```
 
 A solução combina serviços da AWS com responsabilidades distintas:
