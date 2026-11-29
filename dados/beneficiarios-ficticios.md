@@ -1,8 +1,6 @@
 # Beneficiários de teste (dados 100% fictícios)
 
-Perfis criados no **Amazon Connect Customer Profiles** para as demonstrações. Nenhum dado real de pessoa
-ou plano. Os telefones `419000000xx` são inválidos de propósito.
-
+Perfis não são reais e foram criados no **Amazon Connect Customer Profiles** para as demonstrações.
 > Regra do telefone: o Customer Profiles guarda o número em dois campos, porque cada canal o entrega em um formato.
 > - `PhoneNumber` = `+55DDDNUMERO` (busca da **voz**, número de origem em E.164)
 > - `MobilePhoneNumber` = `DDDNUMERO` (busca do **chat**; o bot devolve só os dígitos)
