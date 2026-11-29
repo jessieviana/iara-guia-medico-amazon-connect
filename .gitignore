@@ -5,7 +5,6 @@ __pycache__/
 .env
 *.pem
 *.key
-# exports brutos do Connect (use scripts/sanitizar_export.py e salve em fluxos-connect/)
 *.raw.json
 exports-brutos/
 .DS_Store
